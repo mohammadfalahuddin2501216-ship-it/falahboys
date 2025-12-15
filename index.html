@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Media Latihan Interaktif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0}
+header{background:#2563eb;color:#fff;padding:20px;text-align:center}
+section{background:#fff;margin:20px;padding:20px;border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,.1);display:none}
+h2{color:#2563eb}
+button{padding:10px 15px;background:#2563eb;color:#fff;border:none;
+border-radius:5px;cursor:pointer}
+button:hover{background:#1e40af}
+.score{font-size:18px;font-weight:bold;color:green}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Media Latihan Interaktif</h1>
+<p>Teknologi Pendidikan untuk Indonesia Emas 2045</p>
+</header>
+
+<!-- LOGIN -->
+<section id="login" style="display:block">
+<h2>👤 Nama Pengguna</h2>
+<input type="text" id="nama" placeholder="Masukkan nama">
+<br><br>
+<button onclick="mulai()">Mulai</button>
+</section>
+
+<!-- TEKNOLOGI PENDIDIKAN -->
+<section id="teknologi">
+<h2>🌐 Teknologi Pendidikan</h2>
+<p>
+Teknologi pendidikan merupakan pemanfaatan teknologi digital
+untuk mendukung proses belajar agar lebih efektif, menarik,
+dan mudah diakses. Melalui media pembelajaran interaktif,
+siswa dilatih untuk terbiasa belajar mandiri dan adaptif
+sebagai bagian dari persiapan menuju Indonesia Emas 2045.
+</p>
+<button onclick="tampil('ct')">Lanjut</button>
+</section>
+
+<!-- COMPUTATIONAL THINKING -->
+<section id="ct">
+<h2>📘 Computational Thinking</h2>
+<p>
+Computational Thinking adalah cara berpikir logis dan runtut
+untuk menyelesaikan masalah dalam kehidupan sehari-hari.
+</p>
+<button onclick="tampil('dekomposisi')">Lanjut</button>
+</section>
+
+<!-- DEKOMPOSISI -->
+<section id="dekomposisi">
+<h2>🧩 Dekomposisi Masalah</h2>
+<p>
+Dekomposisi masalah berarti memecah masalah besar menjadi
+bagian-bagian kecil agar lebih mudah diselesaikan.
+</p>
+<button onclick="tampil('pola')">Lanjut</button>
+</section>
+
+<!-- POLA -->
+<section id="pola">
+<h2>🔍 Pengenalan Pola</h2>
+<p>
+Pengenalan pola adalah kemampuan melihat kesamaan atau
+kebiasaan yang sering terjadi dalam suatu aktivitas.
+</p>
+<button onclick="tampil('algoritma')">Lanjut</button>
+</section>
+
+<!-- ALGORITMA -->
+<section id="algoritma">
+<h2>📐 Algoritma</h2>
+<p>
+Algoritma adalah urutan langkah-langkah yang dilakukan secara
+teratur untuk mencapai tujuan tertentu.
+</p>
+<button onclick="tampil('latihan')">Mulai Soal</button>
+</section>
+
+<!-- LATIHAN -->
+<section id="latihan">
+<h2>🎮 Latihan Interaktif</h2>
+
+<p>1. Jam Gadang berada di kota…</p>
+<input type="radio" name="l1" value="1"> Bukittinggi<br>
+<input type="radio" name="l1" value="0"> Padang<br><br>
+
+<p>2. Kegiatan pertama sebelum berangkat sekolah adalah…</p>
+<input type="radio" name="l2" value="1"> Bangun tidur<br>
+<input type="radio" name="l2" value="0"> Tidur kembali<br><br>
+
+<p>3. Alat untuk melihat waktu adalah…</p>
+<input type="radio" name="l3" value="1"> Jam<br>
+<input type="radio" name="l3" value="0"> Buku<br><br>
+
+<p>4. Kegiatan yang dilakukan setiap hari menunjukkan…</p>
+<input type="radio" name="l4" value="1"> Pengenalan pola<br>
+<input type="radio" name="l4" value="0"> Tebakan<br><br>
+
+<p>5. Membagi tugas membersihkan rumah adalah contoh…</p>
+<input type="radio" name="l5" value="1"> Dekomposisi masalah<br>
+<input type="radio" name="l5" value="0"> Menghafal<br><br>
+
+<button onclick="cekLatihan()">Lanjut Kuis</button>
+</section>
+
+<!-- KUIS -->
+<section id="kuis">
+<h2>📝 Kuis Digital</h2>
+
+<p>1. Computational Thinking membantu kita untuk…</p>
+<input type="radio" name="k1" value="1"> Menyelesaikan masalah<br>
+<input type="radio" name="k1" value="0"> Menebak<br><br>
+
+<p>2. Langkah-langkah membuat minuman adalah contoh…</p>
+<input type="radio" name="k2" value="1"> Algoritma<br>
+<input type="radio" name="k2" value="0"> Acak<br><br>
+
+<p>3. Melihat kebiasaan bangun pagi termasuk…</p>
+<input type="radio" name="k3" value="1"> Pengenalan pola<br>
+<input type="radio" name="k3" value="0"> Kesalahan<br><br>
+
+<p>4. Jika masalah sulit, sebaiknya…</p>
+<input type="radio" name="k4" value="1"> Memecah masalah<br>
+<input type="radio" name="k4" value="0"> Menghindar<br><br>
+
+<p>5. Media interaktif bermanfaat karena…</p>
+<input type="radio" name="k5" value="1"> Membantu belajar<br>
+<input type="radio" name="k5" value="0"> Membingungkan<br><br>
+
+<button onclick="selesai()">Selesai</button>
+</section>
+
+<!-- HASIL -->
+<section id="hasil">
+<h2>📊 Hasil</h2>
+<p class="score" id="output"></p>
+</section>
+
+<script>
+let skor=0,nama="";
+function mulai(){
+nama=document.getElementById("nama").value;
+if(!nama){alert("Masukkan nama dulu");return;}
+login.style.display="none";
+teknologi.style.display="block";
+}
+function tampil(id){
+document.querySelectorAll("section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+function cekLatihan(){
+for(let i=1;i<=5;i++){
+let j=document.querySelector('input[name="l'+i+'"]:checked');
+if(j && j.value=="1") skor+=10;
+}
+latihan.style.display="none";
+kuis.style.display="block";
+}
+function selesai(){
+for(let i=1;i<=5;i++){
+let j=document.querySelector('input[name="k'+i+'"]:checked');
+if(j && j.value=="1") skor+=10;
+}
+kuis.style.display="none";
+hasil.style.display="block";
+output.innerHTML=
+"Nama: <b>"+nama+"</b><br>Skor Akhir: <b>"+skor+"</b>";
+}
+</script>
+
+</body>
+</html>
